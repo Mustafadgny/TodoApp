@@ -5,7 +5,7 @@ export default function App() {
   return (
     <SafeAreaView style={styles.appContainer}>
       <View style={styles.contentContainer}>
-        <Text style={styles.title}>My Todo List</Text>
+        <Text style={styles.title}>My Todo List </Text>
 
         {/* Input area will go here */}
         {/* List area will go here */}
