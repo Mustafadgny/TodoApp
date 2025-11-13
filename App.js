@@ -3,22 +3,18 @@ import {
   Text,
   View,
   TextInput,
-  Button
+  Button,
+  FlatList
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useState } from 'react';
+import TodoItem from './components/TodoItem';
 
 export default function App() {
 
-  // -------------------------
-  // PART 2: STATE
-  // -------------------------
   const [enteredTaskText, setEnteredTaskText] = useState('');
   const [tasks, setTasks] = useState([]);
 
-  // -------------------------
-  // HANDLERS
-  // -------------------------
   function taskInputHandler(enteredText) {
     setEnteredTaskText(enteredText);
   }
@@ -42,9 +38,6 @@ export default function App() {
 
         <Text style={styles.title}>My Todo List</Text>
 
-        {/* -------------------------
-            PART 2: INPUT AREA
-        ------------------------- */}
         <View style={styles.inputContainer}>
           <TextInput
             style={styles.textInput}
@@ -55,7 +48,17 @@ export default function App() {
           <Button title="Add" onPress={addTaskHandler} />
         </View>
 
-        {/* PART 3 buraya gelecek */}
+        {/* PART 3: LIST AREA */}
+        <View style={styles.listContainer}>
+          <FlatList
+            data={tasks}
+            renderItem={({ item }) => <TodoItem text={item.text} />}
+            keyExtractor={(item) => item.id}
+            ListEmptyComponent={
+              <Text style={styles.emptyText}>No tasks yet. Add one!</Text>
+            }
+          />
+        </View>
 
       </View>
     </SafeAreaView>
@@ -78,10 +81,6 @@ const styles = StyleSheet.create({
     marginBottom: 20,
     textAlign: 'center',
   },
-
-  // -------------------------
-  // PART 2 STYLES
-  // -------------------------
   inputContainer: {
     flexDirection: 'row',
     justifyContent: 'space-between',
@@ -99,5 +98,14 @@ const styles = StyleSheet.create({
     borderRadius: 6,
     marginRight: 10,
     fontSize: 16,
+  },
+  listContainer: {
+    flex: 5,
+  },
+  emptyText: {
+    textAlign: 'center',
+    marginTop: 20,
+    fontSize: 16,
+    color: '#888',
   },
 });
