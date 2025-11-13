@@ -4,7 +4,10 @@ import {
   View,
   TextInput,
   Button,
-  FlatList
+  FlatList,
+  Keyboard,
+  KeyboardAvoidingView,
+  Platform
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useState } from 'react';
@@ -30,11 +33,9 @@ export default function App() {
     ]);
 
     setEnteredTaskText('');
+    Keyboard.dismiss();   // PART 5 → klavyeyi kapat
   }
 
-  // ------------------------------
-  // PART 4: DELETE HANDLER
-  // ------------------------------
   function deleteTaskHandler(id) {
     setTasks((currentTasks) => {
       return currentTasks.filter((task) => task.id !== id);
@@ -43,7 +44,12 @@ export default function App() {
 
   return (
     <SafeAreaView style={styles.appContainer}>
-      <View style={styles.contentContainer}>
+
+      {/* PART 5 → KeyboardAvoidingView */}
+      <KeyboardAvoidingView
+        style={styles.contentContainer}
+        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+      >
 
         <Text style={styles.title}>My Todo List</Text>
 
@@ -57,7 +63,6 @@ export default function App() {
           <Button title="Add" onPress={addTaskHandler} />
         </View>
 
-        {/* LIST AREA */}
         <View style={styles.listContainer}>
           <FlatList
             data={tasks}
@@ -75,7 +80,7 @@ export default function App() {
           />
         </View>
 
-      </View>
+      </KeyboardAvoidingView>
     </SafeAreaView>
   );
 }
